@@ -6,7 +6,7 @@ set -e
 
 awk '
     FNR == 1 { delete seen }
-    /^import [^ ]+;[[:space:]]*$/ && seen[$0]++ {
+    /^import (static )?[^ ]+;[[:space:]]*$/ && seen[$0]++ {
         print FILENAME ":" FNR ": duplicate " $0
         found = 1
     }
