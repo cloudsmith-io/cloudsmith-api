@@ -521,8 +521,8 @@ describe 'OrgsApi' do
   end
 
   # unit tests for orgs_members_remove
-  # Removes a member from the organization (deprecated, use DELETE instead).
-  # Removes a member from the organization (deprecated, use DELETE instead).
+  # Removes a member from the organization.
+  # Removes a member from the organization.
   # @param org 
   # @param member 
   # @param [Hash] opts the optional parameters
