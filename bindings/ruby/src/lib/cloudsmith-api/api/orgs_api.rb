@@ -2180,8 +2180,8 @@ module CloudsmithApi
       end
       return data, status_code, headers
     end
-    # Removes a member from the organization (deprecated, use DELETE instead).
-    # Removes a member from the organization (deprecated, use DELETE instead).
+    # Removes a member from the organization.
+    # Removes a member from the organization.
     # @param org 
     # @param member 
     # @param [Hash] opts the optional parameters
@@ -2191,8 +2191,8 @@ module CloudsmithApi
       nil
     end
 
-    # Removes a member from the organization (deprecated, use DELETE instead).
-    # Removes a member from the organization (deprecated, use DELETE instead).
+    # Removes a member from the organization.
+    # Removes a member from the organization.
     # @param org 
     # @param member 
     # @param [Hash] opts the optional parameters
@@ -2228,7 +2228,7 @@ module CloudsmithApi
       # http body (model)
       post_body = nil
       auth_names = ['apikey', 'basic']
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path,
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path,
         :header_params => header_params,
         :query_params => query_params,
         :form_params => form_params,

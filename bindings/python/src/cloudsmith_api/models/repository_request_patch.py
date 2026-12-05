@@ -53,6 +53,7 @@ class RepositoryRequestPatch(object):
         'move_own': 'bool',
         'move_packages': 'str',
         'name': 'str',
+        'npm_serve_cloudsmith_publish_data': 'bool',
         'npm_upstream_tags_take_precedence': 'bool',
         'nuget_native_signing_enabled': 'bool',
         'open_source_license': 'str',
@@ -104,6 +105,7 @@ class RepositoryRequestPatch(object):
         'move_own': 'move_own',
         'move_packages': 'move_packages',
         'name': 'name',
+        'npm_serve_cloudsmith_publish_data': 'npm_serve_cloudsmith_publish_data',
         'npm_upstream_tags_take_precedence': 'npm_upstream_tags_take_precedence',
         'nuget_native_signing_enabled': 'nuget_native_signing_enabled',
         'open_source_license': 'open_source_license',
@@ -134,7 +136,7 @@ class RepositoryRequestPatch(object):
         'view_statistics': 'view_statistics'
     }
 
-    def __init__(self, broadcast_state='Off', content_kind='Standard', contextual_auth_realm=None, copy_own=None, copy_packages='Read', cosign_signing_enabled=None, default_privilege='None', delete_own=None, delete_packages='Admin', description=None, distributes=None, docker_refresh_tokens_enabled=None, enforce_eula=None, generic_package_index_enabled=None, index_files=None, is_public_hidden=None, manage_entitlements_privilege='Admin', move_own=None, move_packages='Admin', name=None, npm_upstream_tags_take_precedence=None, nuget_native_signing_enabled=None, open_source_license=None, open_source_project_url=None, proxy_npmjs=None, proxy_pypi=None, raw_package_index_enabled=None, raw_package_index_signatures_enabled=None, replace_packages='Write', replace_packages_by_default=None, repository_type_str='Public', resync_own=None, resync_packages='Admin', scan_own=None, scan_packages='Read', show_setup_all=None, skills_versioning='SEMANTIC_VERSION_WITH_COMMIT_SHA_FALLBACK', slug=None, strict_npm_validation=None, tag_pre_releases_as_latest=None, use_debian_labels=None, use_default_cargo_upstream=None, use_entitlements_privilege='Read', use_noarch_packages=None, use_source_packages=None, use_vulnerability_scanning=None, user_entitlements_enabled=None, view_statistics='Read', _configuration=None):  # noqa: E501
+    def __init__(self, broadcast_state='Off', content_kind='Standard', contextual_auth_realm=None, copy_own=None, copy_packages='Read', cosign_signing_enabled=None, default_privilege='None', delete_own=None, delete_packages='Admin', description=None, distributes=None, docker_refresh_tokens_enabled=None, enforce_eula=None, generic_package_index_enabled=None, index_files=None, is_public_hidden=None, manage_entitlements_privilege='Admin', move_own=None, move_packages='Admin', name=None, npm_serve_cloudsmith_publish_data=None, npm_upstream_tags_take_precedence=None, nuget_native_signing_enabled=None, open_source_license=None, open_source_project_url=None, proxy_npmjs=None, proxy_pypi=None, raw_package_index_enabled=None, raw_package_index_signatures_enabled=None, replace_packages='Write', replace_packages_by_default=None, repository_type_str='Public', resync_own=None, resync_packages='Admin', scan_own=None, scan_packages='Read', show_setup_all=None, skills_versioning='SEMANTIC_VERSION_WITH_COMMIT_SHA_FALLBACK', slug=None, strict_npm_validation=None, tag_pre_releases_as_latest=None, use_debian_labels=None, use_default_cargo_upstream=None, use_entitlements_privilege='Read', use_noarch_packages=None, use_source_packages=None, use_vulnerability_scanning=None, user_entitlements_enabled=None, view_statistics='Read', _configuration=None):  # noqa: E501
         """RepositoryRequestPatch - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -160,6 +162,7 @@ class RepositoryRequestPatch(object):
         self._move_own = None
         self._move_packages = None
         self._name = None
+        self._npm_serve_cloudsmith_publish_data = None
         self._npm_upstream_tags_take_precedence = None
         self._nuget_native_signing_enabled = None
         self._open_source_license = None
@@ -230,6 +233,8 @@ class RepositoryRequestPatch(object):
             self.move_packages = move_packages
         if name is not None:
             self.name = name
+        if npm_serve_cloudsmith_publish_data is not None:
+            self.npm_serve_cloudsmith_publish_data = npm_serve_cloudsmith_publish_data
         if npm_upstream_tags_take_precedence is not None:
             self.npm_upstream_tags_take_precedence = npm_upstream_tags_take_precedence
         if nuget_native_signing_enabled is not None:
@@ -804,6 +809,29 @@ class RepositoryRequestPatch(object):
             raise ValueError(r"Invalid value for `name`, must be a follow pattern or equal to `/^\\w[\\w \\-'\\.\/()]+$/`")  # noqa: E501
 
         self._name = name
+
+    @property
+    def npm_serve_cloudsmith_publish_data(self):
+        """Gets the npm_serve_cloudsmith_publish_data of this RepositoryRequestPatch.
+
+        If checked, npm packages cached from an upstream are served with Cloudsmith's own publish time and signature instead of the upstream's. Otherwise the upstream's are served, and left out when the upstream didn't provide them.
+
+        :return: The npm_serve_cloudsmith_publish_data of this RepositoryRequestPatch.
+        :rtype: bool
+        """
+        return self._npm_serve_cloudsmith_publish_data
+
+    @npm_serve_cloudsmith_publish_data.setter
+    def npm_serve_cloudsmith_publish_data(self, npm_serve_cloudsmith_publish_data):
+        """Sets the npm_serve_cloudsmith_publish_data of this RepositoryRequestPatch.
+
+        If checked, npm packages cached from an upstream are served with Cloudsmith's own publish time and signature instead of the upstream's. Otherwise the upstream's are served, and left out when the upstream didn't provide them.
+
+        :param npm_serve_cloudsmith_publish_data: The npm_serve_cloudsmith_publish_data of this RepositoryRequestPatch.
+        :type: bool
+        """
+
+        self._npm_serve_cloudsmith_publish_data = npm_serve_cloudsmith_publish_data
 
     @property
     def npm_upstream_tags_take_precedence(self):

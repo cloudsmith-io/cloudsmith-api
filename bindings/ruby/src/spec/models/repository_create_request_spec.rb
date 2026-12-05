@@ -180,6 +180,12 @@ describe 'RepositoryCreateRequest' do
     end
   end
 
+  describe 'test attribute "npm_serve_cloudsmith_publish_data"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   describe 'test attribute "npm_upstream_tags_take_precedence"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
