@@ -42,6 +42,7 @@ class RecycleBinPackage(object):
         'invoked_retention_rule': 'dict(str, str)',
         'is_deleteable': 'bool',
         'is_malware_detected': 'bool',
+        'is_osv_supported': 'bool',
         'is_quarantined': 'bool',
         'is_restorable': 'bool',
         'name': 'str',
@@ -71,6 +72,7 @@ class RecycleBinPackage(object):
         'invoked_retention_rule': 'invoked_retention_rule',
         'is_deleteable': 'is_deleteable',
         'is_malware_detected': 'is_malware_detected',
+        'is_osv_supported': 'is_osv_supported',
         'is_quarantined': 'is_quarantined',
         'is_restorable': 'is_restorable',
         'name': 'name',
@@ -90,7 +92,7 @@ class RecycleBinPackage(object):
         'vulnerability_counts': 'vulnerability_counts'
     }
 
-    def __init__(self, action_by=None, downloads=None, filename=None, format=None, fully_qualified_name=None, identifiers=None, invoked_retention_rule=None, is_deleteable=None, is_malware_detected=None, is_quarantined=None, is_restorable=None, name=None, policy_violated=None, repository=None, security_scan_completed_at=None, security_scan_status='Awaiting Security Scan', size=None, slug_perm=None, status=None, status_updated_at=None, tags=None, type_display=None, uploaded_at=None, uploader=None, version=None, vulnerability_counts=None, _configuration=None):  # noqa: E501
+    def __init__(self, action_by=None, downloads=None, filename=None, format=None, fully_qualified_name=None, identifiers=None, invoked_retention_rule=None, is_deleteable=None, is_malware_detected=None, is_osv_supported=None, is_quarantined=None, is_restorable=None, name=None, policy_violated=None, repository=None, security_scan_completed_at=None, security_scan_status='Awaiting Security Scan', size=None, slug_perm=None, status=None, status_updated_at=None, tags=None, type_display=None, uploaded_at=None, uploader=None, version=None, vulnerability_counts=None, _configuration=None):  # noqa: E501
         """RecycleBinPackage - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -105,6 +107,7 @@ class RecycleBinPackage(object):
         self._invoked_retention_rule = None
         self._is_deleteable = None
         self._is_malware_detected = None
+        self._is_osv_supported = None
         self._is_quarantined = None
         self._is_restorable = None
         self._name = None
@@ -142,6 +145,8 @@ class RecycleBinPackage(object):
             self.is_deleteable = is_deleteable
         if is_malware_detected is not None:
             self.is_malware_detected = is_malware_detected
+        if is_osv_supported is not None:
+            self.is_osv_supported = is_osv_supported
         if is_quarantined is not None:
             self.is_quarantined = is_quarantined
         if is_restorable is not None:
@@ -367,7 +372,7 @@ class RecycleBinPackage(object):
     def is_malware_detected(self):
         """Gets the is_malware_detected of this RecycleBinPackage.
 
-        Whether the package has been detected as containing malware. Requires Ultra plan.
+        Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
 
         :return: The is_malware_detected of this RecycleBinPackage.
         :rtype: bool
@@ -378,13 +383,36 @@ class RecycleBinPackage(object):
     def is_malware_detected(self, is_malware_detected):
         """Sets the is_malware_detected of this RecycleBinPackage.
 
-        Whether the package has been detected as containing malware. Requires Ultra plan.
+        Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
 
         :param is_malware_detected: The is_malware_detected of this RecycleBinPackage.
         :type: bool
         """
 
         self._is_malware_detected = is_malware_detected
+
+    @property
+    def is_osv_supported(self):
+        """Gets the is_osv_supported of this RecycleBinPackage.
+
+        Whether OSV vulnerability scanning supports this package's format.
+
+        :return: The is_osv_supported of this RecycleBinPackage.
+        :rtype: bool
+        """
+        return self._is_osv_supported
+
+    @is_osv_supported.setter
+    def is_osv_supported(self, is_osv_supported):
+        """Sets the is_osv_supported of this RecycleBinPackage.
+
+        Whether OSV vulnerability scanning supports this package's format.
+
+        :param is_osv_supported: The is_osv_supported of this RecycleBinPackage.
+        :type: bool
+        """
+
+        self._is_osv_supported = is_osv_supported
 
     @property
     def is_quarantined(self):

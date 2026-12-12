@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **name** | **String** | A descriptive name for the repository. | 
 **namespace** | **String** | Namespace to which this repository belongs. | [optional] 
 **namespace_url** | **String** | API endpoint where data about this namespace can be retrieved. | [optional] 
+**npm_serve_cloudsmith_publish_data** | **BOOLEAN** | If checked, npm packages cached from an upstream are served with Cloudsmith&#39;s own publish time and signature instead of the upstream&#39;s. Otherwise the upstream&#39;s are served, and left out when the upstream didn&#39;t provide them. | [optional] 
 **npm_upstream_tags_take_precedence** | **BOOLEAN** | If checked, npm distribution tags from configured upstreams will take precedence over matching local tags. When both upstream and local repositories have the same tag name (e.g., &#39;latest&#39;), the upstream tag will be used instead of the local one, even if the local repository has a semantically higher version. | [optional] 
 **nuget_native_signing_enabled** | **BOOLEAN** | When enabled, all pushed (or pulled from upstream) nuget packages and artifacts will be signed using the repository&#39;s X.509 RSA certificate. Additionally, the nuget RepositorySignature index will list all of the repository&#39;s signing certificates including the ones from configured upstreams. | [optional] 
 **num_downloads** | **Integer** | The number of downloads for packages in the repository. | [optional] 

@@ -443,6 +443,9 @@ public class RepositoryRequestPatch implements Serializable {
   @SerializedName("name")
   private String name = null;
 
+  @SerializedName("npm_serve_cloudsmith_publish_data")
+  private Boolean npmServeCloudsmithPublishData = null;
+
   @SerializedName("npm_upstream_tags_take_precedence")
   private Boolean npmUpstreamTagsTakePrecedence = null;
 
@@ -1232,6 +1235,24 @@ public class RepositoryRequestPatch implements Serializable {
     this.name = name;
   }
 
+  public RepositoryRequestPatch npmServeCloudsmithPublishData(Boolean npmServeCloudsmithPublishData) {
+    this.npmServeCloudsmithPublishData = npmServeCloudsmithPublishData;
+    return this;
+  }
+
+   /**
+   * If checked, npm packages cached from an upstream are served with Cloudsmith&#39;s own publish time and signature instead of the upstream&#39;s. Otherwise the upstream&#39;s are served, and left out when the upstream didn&#39;t provide them.
+   * @return npmServeCloudsmithPublishData
+  **/
+  @ApiModelProperty(value = "If checked, npm packages cached from an upstream are served with Cloudsmith's own publish time and signature instead of the upstream's. Otherwise the upstream's are served, and left out when the upstream didn't provide them.")
+  public Boolean isNpmServeCloudsmithPublishData() {
+    return npmServeCloudsmithPublishData;
+  }
+
+  public void setNpmServeCloudsmithPublishData(Boolean npmServeCloudsmithPublishData) {
+    this.npmServeCloudsmithPublishData = npmServeCloudsmithPublishData;
+  }
+
   public RepositoryRequestPatch npmUpstreamTagsTakePrecedence(Boolean npmUpstreamTagsTakePrecedence) {
     this.npmUpstreamTagsTakePrecedence = npmUpstreamTagsTakePrecedence;
     return this;
@@ -1766,6 +1787,7 @@ public class RepositoryRequestPatch implements Serializable {
         Objects.equals(this.moveOwn, repositoryRequestPatch.moveOwn) &&
         Objects.equals(this.movePackages, repositoryRequestPatch.movePackages) &&
         Objects.equals(this.name, repositoryRequestPatch.name) &&
+        Objects.equals(this.npmServeCloudsmithPublishData, repositoryRequestPatch.npmServeCloudsmithPublishData) &&
         Objects.equals(this.npmUpstreamTagsTakePrecedence, repositoryRequestPatch.npmUpstreamTagsTakePrecedence) &&
         Objects.equals(this.nugetNativeSigningEnabled, repositoryRequestPatch.nugetNativeSigningEnabled) &&
         Objects.equals(this.openSourceLicense, repositoryRequestPatch.openSourceLicense) &&
@@ -1798,7 +1820,7 @@ public class RepositoryRequestPatch implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(broadcastState, contentKind, contextualAuthRealm, copyOwn, copyPackages, cosignSigningEnabled, defaultPrivilege, deleteOwn, deletePackages, description, distributes, dockerRefreshTokensEnabled, enforceEula, genericPackageIndexEnabled, indexFiles, isPublicHidden, manageEntitlementsPrivilege, moveOwn, movePackages, name, npmUpstreamTagsTakePrecedence, nugetNativeSigningEnabled, openSourceLicense, openSourceProjectUrl, proxyNpmjs, proxyPypi, rawPackageIndexEnabled, rawPackageIndexSignaturesEnabled, replacePackages, replacePackagesByDefault, repositoryTypeStr, resyncOwn, resyncPackages, scanOwn, scanPackages, showSetupAll, skillsVersioning, slug, strictNpmValidation, tagPreReleasesAsLatest, useDebianLabels, useDefaultCargoUpstream, useEntitlementsPrivilege, useNoarchPackages, useSourcePackages, useVulnerabilityScanning, userEntitlementsEnabled, viewStatistics);
+    return Objects.hash(broadcastState, contentKind, contextualAuthRealm, copyOwn, copyPackages, cosignSigningEnabled, defaultPrivilege, deleteOwn, deletePackages, description, distributes, dockerRefreshTokensEnabled, enforceEula, genericPackageIndexEnabled, indexFiles, isPublicHidden, manageEntitlementsPrivilege, moveOwn, movePackages, name, npmServeCloudsmithPublishData, npmUpstreamTagsTakePrecedence, nugetNativeSigningEnabled, openSourceLicense, openSourceProjectUrl, proxyNpmjs, proxyPypi, rawPackageIndexEnabled, rawPackageIndexSignaturesEnabled, replacePackages, replacePackagesByDefault, repositoryTypeStr, resyncOwn, resyncPackages, scanOwn, scanPackages, showSetupAll, skillsVersioning, slug, strictNpmValidation, tagPreReleasesAsLatest, useDebianLabels, useDefaultCargoUpstream, useEntitlementsPrivilege, useNoarchPackages, useSourcePackages, useVulnerabilityScanning, userEntitlementsEnabled, viewStatistics);
   }
 
 
@@ -1827,6 +1849,7 @@ public class RepositoryRequestPatch implements Serializable {
     sb.append("    moveOwn: ").append(toIndentedString(moveOwn)).append("\n");
     sb.append("    movePackages: ").append(toIndentedString(movePackages)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    npmServeCloudsmithPublishData: ").append(toIndentedString(npmServeCloudsmithPublishData)).append("\n");
     sb.append("    npmUpstreamTagsTakePrecedence: ").append(toIndentedString(npmUpstreamTagsTakePrecedence)).append("\n");
     sb.append("    nugetNativeSigningEnabled: ").append(toIndentedString(nugetNativeSigningEnabled)).append("\n");
     sb.append("    openSourceLicense: ").append(toIndentedString(openSourceLicense)).append("\n");

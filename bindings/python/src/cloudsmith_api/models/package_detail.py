@@ -67,6 +67,7 @@ class PackageDetail(object):
         'is_hidden': 'bool',
         'is_malware_detected': 'bool',
         'is_moveable': 'bool',
+        'is_osv_supported': 'bool',
         'is_quarantinable': 'bool',
         'is_quarantined': 'bool',
         'is_resyncable': 'bool',
@@ -166,6 +167,7 @@ class PackageDetail(object):
         'is_hidden': 'is_hidden',
         'is_malware_detected': 'is_malware_detected',
         'is_moveable': 'is_moveable',
+        'is_osv_supported': 'is_osv_supported',
         'is_quarantinable': 'is_quarantinable',
         'is_quarantined': 'is_quarantined',
         'is_resyncable': 'is_resyncable',
@@ -230,7 +232,7 @@ class PackageDetail(object):
         'vulnerability_scan_results_url': 'vulnerability_scan_results_url'
     }
 
-    def __init__(self, architectures=None, cdn_url=None, checksum_md5=None, checksum_sha1=None, checksum_sha256=None, checksum_sha512=None, dependencies_checksum_md5=None, dependencies_url=None, description=None, display_name=None, display_source=None, distro=None, distro_version=None, downloads=None, epoch=None, extension=None, filename=None, filepath=None, files=None, format=None, format_url=None, freeable_storage=None, fully_qualified_name=None, has_dependencies=None, identifier_perm=None, identifiers=None, indexed=None, is_cancellable=None, is_copyable=None, is_deleteable=None, is_downloadable=None, is_hidden=None, is_malware_detected=None, is_moveable=None, is_quarantinable=None, is_quarantined=None, is_resyncable=None, is_security_scannable=None, is_sync_awaiting=None, is_sync_completed=None, is_sync_failed=None, is_sync_in_flight=None, is_sync_in_progress=None, license=None, name=None, namespace=None, namespace_url=None, num_files=None, origin_repository=None, origin_repository_url=None, osi_approved=None, package_type=None, plugin_skills=None, policy_violated=None, raw_license=None, release=None, release_notes=None, repository=None, repository_url=None, security_scan_completed_at=None, security_scan_started_at=None, security_scan_status='Awaiting Security Scan', security_scan_status_updated_at=None, self_html_url=None, self_url=None, self_webapp_url=None, signature_url=None, size=None, slug=None, slug_perm=None, spdx_license=None, stage=None, stage_str=None, stage_updated_at=None, status=None, status_reason=None, status_str=None, status_updated_at=None, status_url=None, store_path=None, subtype=None, summary=None, sync_finished_at=None, sync_progress=None, tags=None, tags_automatic=None, tags_immutable=None, tags_static=None, type_display=None, uploaded_at=None, uploader=None, uploader_url=None, version=None, version_orig=None, vulnerability_counts=None, vulnerability_scan_results_url=None, _configuration=None):  # noqa: E501
+    def __init__(self, architectures=None, cdn_url=None, checksum_md5=None, checksum_sha1=None, checksum_sha256=None, checksum_sha512=None, dependencies_checksum_md5=None, dependencies_url=None, description=None, display_name=None, display_source=None, distro=None, distro_version=None, downloads=None, epoch=None, extension=None, filename=None, filepath=None, files=None, format=None, format_url=None, freeable_storage=None, fully_qualified_name=None, has_dependencies=None, identifier_perm=None, identifiers=None, indexed=None, is_cancellable=None, is_copyable=None, is_deleteable=None, is_downloadable=None, is_hidden=None, is_malware_detected=None, is_moveable=None, is_osv_supported=None, is_quarantinable=None, is_quarantined=None, is_resyncable=None, is_security_scannable=None, is_sync_awaiting=None, is_sync_completed=None, is_sync_failed=None, is_sync_in_flight=None, is_sync_in_progress=None, license=None, name=None, namespace=None, namespace_url=None, num_files=None, origin_repository=None, origin_repository_url=None, osi_approved=None, package_type=None, plugin_skills=None, policy_violated=None, raw_license=None, release=None, release_notes=None, repository=None, repository_url=None, security_scan_completed_at=None, security_scan_started_at=None, security_scan_status='Awaiting Security Scan', security_scan_status_updated_at=None, self_html_url=None, self_url=None, self_webapp_url=None, signature_url=None, size=None, slug=None, slug_perm=None, spdx_license=None, stage=None, stage_str=None, stage_updated_at=None, status=None, status_reason=None, status_str=None, status_updated_at=None, status_url=None, store_path=None, subtype=None, summary=None, sync_finished_at=None, sync_progress=None, tags=None, tags_automatic=None, tags_immutable=None, tags_static=None, type_display=None, uploaded_at=None, uploader=None, uploader_url=None, version=None, version_orig=None, vulnerability_counts=None, vulnerability_scan_results_url=None, _configuration=None):  # noqa: E501
         """PackageDetail - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -270,6 +272,7 @@ class PackageDetail(object):
         self._is_hidden = None
         self._is_malware_detected = None
         self._is_moveable = None
+        self._is_osv_supported = None
         self._is_quarantinable = None
         self._is_quarantined = None
         self._is_resyncable = None
@@ -402,6 +405,8 @@ class PackageDetail(object):
             self.is_malware_detected = is_malware_detected
         if is_moveable is not None:
             self.is_moveable = is_moveable
+        if is_osv_supported is not None:
+            self.is_osv_supported = is_osv_supported
         if is_quarantinable is not None:
             self.is_quarantinable = is_quarantinable
         if is_quarantined is not None:
@@ -1239,7 +1244,7 @@ class PackageDetail(object):
     def is_malware_detected(self):
         """Gets the is_malware_detected of this PackageDetail.
 
-        Whether the package has been detected as containing malware. Requires Ultra plan.
+        Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
 
         :return: The is_malware_detected of this PackageDetail.
         :rtype: bool
@@ -1250,7 +1255,7 @@ class PackageDetail(object):
     def is_malware_detected(self, is_malware_detected):
         """Sets the is_malware_detected of this PackageDetail.
 
-        Whether the package has been detected as containing malware. Requires Ultra plan.
+        Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
 
         :param is_malware_detected: The is_malware_detected of this PackageDetail.
         :type: bool
@@ -1278,6 +1283,29 @@ class PackageDetail(object):
         """
 
         self._is_moveable = is_moveable
+
+    @property
+    def is_osv_supported(self):
+        """Gets the is_osv_supported of this PackageDetail.
+
+        Whether OSV vulnerability scanning supports this package's format.
+
+        :return: The is_osv_supported of this PackageDetail.
+        :rtype: bool
+        """
+        return self._is_osv_supported
+
+    @is_osv_supported.setter
+    def is_osv_supported(self, is_osv_supported):
+        """Sets the is_osv_supported of this PackageDetail.
+
+        Whether OSV vulnerability scanning supports this package's format.
+
+        :param is_osv_supported: The is_osv_supported of this PackageDetail.
+        :type: bool
+        """
+
+        self._is_osv_supported = is_osv_supported
 
     @property
     def is_quarantinable(self):
