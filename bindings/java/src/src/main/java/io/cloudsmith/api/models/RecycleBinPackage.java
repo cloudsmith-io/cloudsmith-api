@@ -67,6 +67,9 @@ public class RecycleBinPackage implements Serializable {
   @SerializedName("is_malware_detected")
   private Boolean isMalwareDetected = null;
 
+  @SerializedName("is_osv_supported")
+  private Boolean isOsvSupported = null;
+
   @SerializedName("is_quarantined")
   private Boolean isQuarantined = null;
 
@@ -250,12 +253,21 @@ public class RecycleBinPackage implements Serializable {
   }
 
    /**
-   * Whether the package has been detected as containing malware. Requires Ultra plan.
+   * Whether the package has been detected as containing malware. Null when unknown: the package can&#39;t be scanned, hasn&#39;t finished syncing, or its summary is still being computed. Requires Ultra plan.
    * @return isMalwareDetected
   **/
-  @ApiModelProperty(value = "Whether the package has been detected as containing malware. Requires Ultra plan.")
+  @ApiModelProperty(value = "Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.")
   public Boolean isIsMalwareDetected() {
     return isMalwareDetected;
+  }
+
+   /**
+   * Whether OSV vulnerability scanning supports this package&#39;s format.
+   * @return isOsvSupported
+  **/
+  @ApiModelProperty(value = "Whether OSV vulnerability scanning supports this package's format.")
+  public Boolean isIsOsvSupported() {
+    return isOsvSupported;
   }
 
    /**
@@ -453,6 +465,7 @@ public class RecycleBinPackage implements Serializable {
         Objects.equals(this.invokedRetentionRule, recycleBinPackage.invokedRetentionRule) &&
         Objects.equals(this.isDeleteable, recycleBinPackage.isDeleteable) &&
         Objects.equals(this.isMalwareDetected, recycleBinPackage.isMalwareDetected) &&
+        Objects.equals(this.isOsvSupported, recycleBinPackage.isOsvSupported) &&
         Objects.equals(this.isQuarantined, recycleBinPackage.isQuarantined) &&
         Objects.equals(this.isRestorable, recycleBinPackage.isRestorable) &&
         Objects.equals(this.name, recycleBinPackage.name) &&
@@ -474,7 +487,7 @@ public class RecycleBinPackage implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionBy, downloads, filename, format, fullyQualifiedName, identifiers, invokedRetentionRule, isDeleteable, isMalwareDetected, isQuarantined, isRestorable, name, policyViolated, repository, securityScanCompletedAt, securityScanStatus, size, slugPerm, status, statusUpdatedAt, tags, typeDisplay, uploadedAt, uploader, version, vulnerabilityCounts);
+    return Objects.hash(actionBy, downloads, filename, format, fullyQualifiedName, identifiers, invokedRetentionRule, isDeleteable, isMalwareDetected, isOsvSupported, isQuarantined, isRestorable, name, policyViolated, repository, securityScanCompletedAt, securityScanStatus, size, slugPerm, status, statusUpdatedAt, tags, typeDisplay, uploadedAt, uploader, version, vulnerabilityCounts);
   }
 
 
@@ -492,6 +505,7 @@ public class RecycleBinPackage implements Serializable {
     sb.append("    invokedRetentionRule: ").append(toIndentedString(invokedRetentionRule)).append("\n");
     sb.append("    isDeleteable: ").append(toIndentedString(isDeleteable)).append("\n");
     sb.append("    isMalwareDetected: ").append(toIndentedString(isMalwareDetected)).append("\n");
+    sb.append("    isOsvSupported: ").append(toIndentedString(isOsvSupported)).append("\n");
     sb.append("    isQuarantined: ").append(toIndentedString(isQuarantined)).append("\n");
     sb.append("    isRestorable: ").append(toIndentedString(isRestorable)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");

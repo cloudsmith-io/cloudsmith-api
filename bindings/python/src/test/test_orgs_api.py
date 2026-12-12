@@ -284,7 +284,7 @@ class TestOrgsApi(unittest.TestCase):
     def test_orgs_members_remove(self):
         """Test case for orgs_members_remove
 
-        Removes a member from the organization (deprecated, use DELETE instead).  # noqa: E501
+        Removes a member from the organization.  # noqa: E501
         """
         pass
 
