@@ -9,7 +9,7 @@ repos:
   hooks:
     - id: zizmor
 - repo: https://github.com/jdx/jactionlint
-  rev: v2.6.0
+  rev: v2.7.0
   hooks:
     - id: jactionlint
 - repo: local
