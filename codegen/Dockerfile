@@ -1,1 +1,1 @@
-FROM swaggerapi/swagger-codegen-cli:v2.4.52@sha256:60deb669b031f09611c1a092384358828fe9b98422222440f955c2da975f2ea1
+FROM swaggerapi/swagger-codegen-cli:v2.4.54@sha256:d2fb37edb86d01ee6304f8519ce59bf43efd4d09a0af2ee5649d058a644930b3

@@ -1,14 +1,21 @@
 repos:
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.1
+  rev: v0.17.6
   hooks:
     - id: ruff
       args: [ --fix ]
 - repo: https://github.com/zizmorcore/zizmor-pre-commit
-  rev: v1.31.1
+  rev: v1.33.1
   hooks:
     - id: zizmor
 - repo: https://github.com/jdx/jactionlint
-  rev: v2.2.0
+  rev: v2.7.0
   hooks:
     - id: jactionlint
+- repo: local
+  hooks:
+    - id: java-duplicate-imports
+      name: Check Java bindings for duplicate imports
+      entry: scripts/check-java-duplicate-imports.sh
+      language: script
+      files: ^bindings/java/src/.*\.java$
