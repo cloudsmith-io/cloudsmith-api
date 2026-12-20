@@ -142,10 +142,10 @@ public class OrganizationApiKeyRuleRequest implements Serializable {
    /**
    * The maximum permitted age of an API key for use in the organization. API keys older than this will no longer have access until they are refreshed. To disable the rule unset this value.
    * minimum: 24
-   * maximum: 2147483647
+   * maximum: 87600
    * @return maxAgeHours
   **/
- @Min(24L) @Max(2147483647L)  @ApiModelProperty(value = "The maximum permitted age of an API key for use in the organization. API keys older than this will no longer have access until they are refreshed. To disable the rule unset this value.")
+ @Min(24L) @Max(87600L)  @ApiModelProperty(value = "The maximum permitted age of an API key for use in the organization. API keys older than this will no longer have access until they are refreshed. To disable the rule unset this value.")
   public java.math.BigInteger getMaxAgeHours() {
     return maxAgeHours;
   }

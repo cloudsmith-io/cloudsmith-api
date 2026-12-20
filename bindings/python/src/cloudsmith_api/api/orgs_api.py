@@ -3914,9 +3914,9 @@ class OrgsApi(object):
             collection_formats=collection_formats)
 
     def orgs_members_remove(self, org, member, **kwargs):  # noqa: E501
-        """Removes a member from the organization (deprecated, use DELETE instead).  # noqa: E501
+        """Removes a member from the organization.  # noqa: E501
 
-        Removes a member from the organization (deprecated, use DELETE instead).  # noqa: E501
+        Removes a member from the organization.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.orgs_members_remove(org, member, async_req=True)
@@ -3937,9 +3937,9 @@ class OrgsApi(object):
             return data
 
     def orgs_members_remove_with_http_info(self, org, member, **kwargs):  # noqa: E501
-        """Removes a member from the organization (deprecated, use DELETE instead).  # noqa: E501
+        """Removes a member from the organization.  # noqa: E501
 
-        Removes a member from the organization (deprecated, use DELETE instead).  # noqa: E501
+        Removes a member from the organization.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.orgs_members_remove_with_http_info(org, member, async_req=True)
@@ -4005,7 +4005,7 @@ class OrgsApi(object):
         auth_settings = ['apikey', 'basic']  # noqa: E501
 
         return self.api_client.call_api(
-            '/orgs/{org}/members/{member}/remove/', 'GET',
+            '/orgs/{org}/members/{member}/remove/', 'DELETE',
             path_params,
             query_params,
             header_params,

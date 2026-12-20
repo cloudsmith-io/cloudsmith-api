@@ -5468,7 +5468,7 @@ public class OrgsApi {
         if (headers != null) {
             localVarHeaderParams.putAll(headers);
         }
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
@@ -5500,8 +5500,8 @@ public class OrgsApi {
     }
 
     /**
-     * Removes a member from the organization (deprecated, use DELETE instead).
-     * Removes a member from the organization (deprecated, use DELETE instead).
+     * Removes a member from the organization.
+     * Removes a member from the organization.
      * @param org  (required)
      * @param member  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5511,8 +5511,8 @@ public class OrgsApi {
     }
 
     /**
-     * Removes a member from the organization (deprecated, use DELETE instead).
-     * Removes a member from the organization (deprecated, use DELETE instead).
+     * Removes a member from the organization.
+     * Removes a member from the organization.
      * @param org  (required)
      * @param member  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -5524,8 +5524,8 @@ public class OrgsApi {
     }
 
     /**
-     * Removes a member from the organization (deprecated, use DELETE instead). (asynchronously)
-     * Removes a member from the organization (deprecated, use DELETE instead).
+     * Removes a member from the organization. (asynchronously)
+     * Removes a member from the organization.
      * @param org  (required)
      * @param member  (required)
      * @param callback The callback to be executed when the API call finishes
