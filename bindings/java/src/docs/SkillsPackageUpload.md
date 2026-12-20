@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **architectures** | [**List&lt;Architecture&gt;**](Architecture.md) |  |  [optional]
 **cdnUrl** | **String** |  |  [optional]
-**changelog** | **String** |  |  [optional]
+**changelog** | **String** | The changes in this version of the skill or plugin, stored as the package&#39;s release notes. |  [optional]
 **checksumMd5** | **String** |  |  [optional]
 **checksumSha1** | **String** |  |  [optional]
 **checksumSha256** | **String** |  |  [optional]
@@ -46,7 +46,7 @@ Name | Type | Description | Notes
 **isSyncInFlight** | **Boolean** |  |  [optional]
 **isSyncInProgress** | **Boolean** |  |  [optional]
 **license** | **String** | The license of this package. |  [optional]
-**name** | **String** |  | 
+**name** | **String** | The name of the skill or plugin: lowercase letters, digits and single hyphens, such as &#39;example-skill&#39;. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one. | 
 **namespace** | **String** |  |  [optional]
 **namespaceUrl** | **String** |  |  [optional]
 **numFiles** | **java.math.BigInteger** |  |  [optional]
@@ -92,7 +92,7 @@ Name | Type | Description | Notes
 **uploadedAt** | [**OffsetDateTime**](OffsetDateTime.md) | The date this package was uploaded. |  [optional]
 **uploader** | **String** |  |  [optional]
 **uploaderUrl** | **String** |  |  [optional]
-**version** | **String** |  | 
+**version** | **String** | The version of the skill or plugin: a complete semantic version, such as &#39;1.0.0&#39;, or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one. | 
 **versionOrig** | **String** |  |  [optional]
 **vulnerabilityScanResultsUrl** | **String** | Deprecated. The URL of the package&#39;s vulnerability scan results. |  [optional]
 

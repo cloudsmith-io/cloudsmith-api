@@ -202,8 +202,8 @@ class OrganizationApiKeyRule(object):
         :type: int
         """
         if (self._configuration.client_side_validation and
-                max_age_hours is not None and max_age_hours > 2147483647):  # noqa: E501
-            raise ValueError("Invalid value for `max_age_hours`, must be a value less than or equal to `2147483647`")  # noqa: E501
+                max_age_hours is not None and max_age_hours > 87600):  # noqa: E501
+            raise ValueError("Invalid value for `max_age_hours`, must be a value less than or equal to `87600`")  # noqa: E501
         if (self._configuration.client_side_validation and
                 max_age_hours is not None and max_age_hours < 24):  # noqa: E501
             raise ValueError("Invalid value for `max_age_hours`, must be a value greater than or equal to `24`")  # noqa: E501

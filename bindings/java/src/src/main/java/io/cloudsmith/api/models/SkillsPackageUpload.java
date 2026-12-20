@@ -401,10 +401,10 @@ public class SkillsPackageUpload implements Serializable {
   }
 
    /**
-   * Get changelog
+   * The changes in this version of the skill or plugin, stored as the package&#39;s release notes.
    * @return changelog
   **/
- @Size(max=4096)  @ApiModelProperty(value = "")
+ @Size(max=4096)  @ApiModelProperty(value = "The changes in this version of the skill or plugin, stored as the package's release notes.")
   public String getChangelog() {
     return changelog;
   }
@@ -791,11 +791,11 @@ public class SkillsPackageUpload implements Serializable {
   }
 
    /**
-   * Get name
+   * The name of the skill or plugin: lowercase letters, digits and single hyphens, such as &#39;example-skill&#39;. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.
    * @return name
   **/
   @NotNull
- @Pattern(regexp="^[a-z0-9]+(?:-[a-z0-9]+)*$") @Size(min=1,max=128)  @ApiModelProperty(required = true, value = "")
+ @Pattern(regexp="^[a-z0-9]+(?:-[a-z0-9]+)*$") @Size(min=1,max=128)  @ApiModelProperty(required = true, value = "The name of the skill or plugin: lowercase letters, digits and single hyphens, such as 'example-skill'. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.")
   public String getName() {
     return name;
   }
@@ -1252,11 +1252,11 @@ public class SkillsPackageUpload implements Serializable {
   }
 
    /**
-   * Get version
+   * The version of the skill or plugin: a complete semantic version, such as &#39;1.0.0&#39;, or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.
    * @return version
   **/
   @NotNull
- @Size(min=1,max=255)  @ApiModelProperty(required = true, value = "")
+ @Size(min=1,max=255)  @ApiModelProperty(required = true, value = "The version of the skill or plugin: a complete semantic version, such as '1.0.0', or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.")
   public String getVersion() {
     return version;
   }

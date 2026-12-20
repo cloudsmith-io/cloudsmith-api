@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **architectures** | [**list[Architecture]**](Architecture.md) |  | [optional] 
 **cdn_url** | **str** |  | [optional] 
-**changelog** | **str** |  | [optional] 
+**changelog** | **str** | The changes in this version of the skill or plugin, stored as the package&#39;s release notes. | [optional] 
 **checksum_md5** | **str** |  | [optional] 
 **checksum_sha1** | **str** |  | [optional] 
 **checksum_sha256** | **str** |  | [optional] 
@@ -45,7 +45,7 @@ Name | Type | Description | Notes
 **is_sync_in_flight** | **bool** |  | [optional] 
 **is_sync_in_progress** | **bool** |  | [optional] 
 **license** | **str** | The license of this package. | [optional] 
-**name** | **str** |  | 
+**name** | **str** | The name of the skill or plugin: lowercase letters, digits and single hyphens, such as &#39;example-skill&#39;. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one. | 
 **namespace** | **str** |  | [optional] 
 **namespace_url** | **str** |  | [optional] 
 **num_files** | **int** |  | [optional] 
@@ -91,7 +91,7 @@ Name | Type | Description | Notes
 **uploaded_at** | **datetime** | The date this package was uploaded. | [optional] 
 **uploader** | **str** |  | [optional] 
 **uploader_url** | **str** |  | [optional] 
-**version** | **str** |  | 
+**version** | **str** | The version of the skill or plugin: a complete semantic version, such as &#39;1.0.0&#39;, or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one. | 
 **version_orig** | **str** |  | [optional] 
 **vulnerability_scan_results_url** | **str** | Deprecated. The URL of the package&#39;s vulnerability scan results. | [optional] 
 

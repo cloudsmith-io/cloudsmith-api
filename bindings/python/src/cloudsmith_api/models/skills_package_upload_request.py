@@ -83,6 +83,7 @@ class SkillsPackageUploadRequest(object):
     def changelog(self):
         """Gets the changelog of this SkillsPackageUploadRequest.
 
+        The changes in this version of the skill or plugin, stored as the package's release notes.
 
         :return: The changelog of this SkillsPackageUploadRequest.
         :rtype: str
@@ -93,6 +94,7 @@ class SkillsPackageUploadRequest(object):
     def changelog(self, changelog):
         """Sets the changelog of this SkillsPackageUploadRequest.
 
+        The changes in this version of the skill or plugin, stored as the package's release notes.
 
         :param changelog: The changelog of this SkillsPackageUploadRequest.
         :type: str
@@ -107,6 +109,7 @@ class SkillsPackageUploadRequest(object):
     def name(self):
         """Gets the name of this SkillsPackageUploadRequest.
 
+        The name of the skill or plugin: lowercase letters, digits and single hyphens, such as 'example-skill'. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.
 
         :return: The name of this SkillsPackageUploadRequest.
         :rtype: str
@@ -117,6 +120,7 @@ class SkillsPackageUploadRequest(object):
     def name(self, name):
         """Sets the name of this SkillsPackageUploadRequest.
 
+        The name of the skill or plugin: lowercase letters, digits and single hyphens, such as 'example-skill'. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.
 
         :param name: The name of this SkillsPackageUploadRequest.
         :type: str
@@ -245,6 +249,7 @@ class SkillsPackageUploadRequest(object):
     def version(self):
         """Gets the version of this SkillsPackageUploadRequest.
 
+        The version of the skill or plugin: a complete semantic version, such as '1.0.0', or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.
 
         :return: The version of this SkillsPackageUploadRequest.
         :rtype: str
@@ -255,6 +260,7 @@ class SkillsPackageUploadRequest(object):
     def version(self, version):
         """Sets the version of this SkillsPackageUploadRequest.
 
+        The version of the skill or plugin: a complete semantic version, such as '1.0.0', or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.
 
         :param version: The version of this SkillsPackageUploadRequest.
         :type: str

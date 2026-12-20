@@ -148,6 +148,9 @@ public class PackageDetail implements Serializable {
   @SerializedName("is_moveable")
   private Boolean isMoveable = null;
 
+  @SerializedName("is_osv_supported")
+  private Boolean isOsvSupported = null;
+
   @SerializedName("is_quarantinable")
   private Boolean isQuarantinable = null;
 
@@ -704,10 +707,10 @@ public class PackageDetail implements Serializable {
   }
 
    /**
-   * Whether the package has been detected as containing malware. Requires Ultra plan.
+   * Whether the package has been detected as containing malware. Null when unknown: the package can&#39;t be scanned, hasn&#39;t finished syncing, or its summary is still being computed. Requires Ultra plan.
    * @return isMalwareDetected
   **/
-  @ApiModelProperty(value = "Whether the package has been detected as containing malware. Requires Ultra plan.")
+  @ApiModelProperty(value = "Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.")
   public Boolean isIsMalwareDetected() {
     return isMalwareDetected;
   }
@@ -719,6 +722,15 @@ public class PackageDetail implements Serializable {
   @ApiModelProperty(value = "")
   public Boolean isIsMoveable() {
     return isMoveable;
+  }
+
+   /**
+   * Whether OSV vulnerability scanning supports this package&#39;s format.
+   * @return isOsvSupported
+  **/
+  @ApiModelProperty(value = "Whether OSV vulnerability scanning supports this package's format.")
+  public Boolean isIsOsvSupported() {
+    return isOsvSupported;
   }
 
    /**
@@ -1381,6 +1393,7 @@ public class PackageDetail implements Serializable {
         Objects.equals(this.isHidden, packageDetail.isHidden) &&
         Objects.equals(this.isMalwareDetected, packageDetail.isMalwareDetected) &&
         Objects.equals(this.isMoveable, packageDetail.isMoveable) &&
+        Objects.equals(this.isOsvSupported, packageDetail.isOsvSupported) &&
         Objects.equals(this.isQuarantinable, packageDetail.isQuarantinable) &&
         Objects.equals(this.isQuarantined, packageDetail.isQuarantined) &&
         Objects.equals(this.isResyncable, packageDetail.isResyncable) &&
@@ -1447,7 +1460,7 @@ public class PackageDetail implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(architectures, cdnUrl, checksumMd5, checksumSha1, checksumSha256, checksumSha512, dependenciesChecksumMd5, dependenciesUrl, description, displayName, displaySource, distro, distroVersion, downloads, epoch, extension, filename, filepath, files, format, formatUrl, freeableStorage, fullyQualifiedName, hasDependencies, identifierPerm, identifiers, indexed, isCancellable, isCopyable, isDeleteable, isDownloadable, isHidden, isMalwareDetected, isMoveable, isQuarantinable, isQuarantined, isResyncable, isSecurityScannable, isSyncAwaiting, isSyncCompleted, isSyncFailed, isSyncInFlight, isSyncInProgress, license, name, namespace, namespaceUrl, numFiles, originRepository, originRepositoryUrl, osiApproved, packageType, pluginSkills, policyViolated, rawLicense, release, releaseNotes, repository, repositoryUrl, securityScanCompletedAt, securityScanStartedAt, securityScanStatus, securityScanStatusUpdatedAt, selfHtmlUrl, selfUrl, selfWebappUrl, signatureUrl, size, slug, slugPerm, spdxLicense, stage, stageStr, stageUpdatedAt, status, statusReason, statusStr, statusUpdatedAt, statusUrl, storePath, subtype, summary, syncFinishedAt, syncProgress, tags, tagsAutomatic, tagsImmutable, tagsStatic, typeDisplay, uploadedAt, uploader, uploaderUrl, version, versionOrig, vulnerabilityCounts, vulnerabilityScanResultsUrl);
+    return Objects.hash(architectures, cdnUrl, checksumMd5, checksumSha1, checksumSha256, checksumSha512, dependenciesChecksumMd5, dependenciesUrl, description, displayName, displaySource, distro, distroVersion, downloads, epoch, extension, filename, filepath, files, format, formatUrl, freeableStorage, fullyQualifiedName, hasDependencies, identifierPerm, identifiers, indexed, isCancellable, isCopyable, isDeleteable, isDownloadable, isHidden, isMalwareDetected, isMoveable, isOsvSupported, isQuarantinable, isQuarantined, isResyncable, isSecurityScannable, isSyncAwaiting, isSyncCompleted, isSyncFailed, isSyncInFlight, isSyncInProgress, license, name, namespace, namespaceUrl, numFiles, originRepository, originRepositoryUrl, osiApproved, packageType, pluginSkills, policyViolated, rawLicense, release, releaseNotes, repository, repositoryUrl, securityScanCompletedAt, securityScanStartedAt, securityScanStatus, securityScanStatusUpdatedAt, selfHtmlUrl, selfUrl, selfWebappUrl, signatureUrl, size, slug, slugPerm, spdxLicense, stage, stageStr, stageUpdatedAt, status, statusReason, statusStr, statusUpdatedAt, statusUrl, storePath, subtype, summary, syncFinishedAt, syncProgress, tags, tagsAutomatic, tagsImmutable, tagsStatic, typeDisplay, uploadedAt, uploader, uploaderUrl, version, versionOrig, vulnerabilityCounts, vulnerabilityScanResultsUrl);
   }
 
 
@@ -1490,6 +1503,7 @@ public class PackageDetail implements Serializable {
     sb.append("    isHidden: ").append(toIndentedString(isHidden)).append("\n");
     sb.append("    isMalwareDetected: ").append(toIndentedString(isMalwareDetected)).append("\n");
     sb.append("    isMoveable: ").append(toIndentedString(isMoveable)).append("\n");
+    sb.append("    isOsvSupported: ").append(toIndentedString(isOsvSupported)).append("\n");
     sb.append("    isQuarantinable: ").append(toIndentedString(isQuarantinable)).append("\n");
     sb.append("    isQuarantined: ").append(toIndentedString(isQuarantined)).append("\n");
     sb.append("    isResyncable: ").append(toIndentedString(isResyncable)).append("\n");

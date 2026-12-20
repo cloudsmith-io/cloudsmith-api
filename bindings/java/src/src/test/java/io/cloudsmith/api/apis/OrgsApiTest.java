@@ -715,9 +715,9 @@ public class OrgsApiTest {
     }
     
     /**
-     * Removes a member from the organization (deprecated, use DELETE instead).
+     * Removes a member from the organization.
      *
-     * Removes a member from the organization (deprecated, use DELETE instead).
+     * Removes a member from the organization.
      *
      * @throws Exception
      *          if the Api call fails
